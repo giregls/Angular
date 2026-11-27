@@ -1,0 +1,47 @@
+<!-- Choix : calendrier -->
+<section class="bg-degrade-inverse py-5">
+  <div class="container text-center">
+    <h1 class="text-white mb-3">Programmation</h1>
+    <label for="date" class="form-label text-white fw-semibold">Choisir une date</label>
+    <input id="date" type="date" class="form-control form-control-lg w-auto mx-auto" [(ngModel)]="dateChoisie" />
+  </div>
+</section>
+
+<!-- Affiches -->
+<section class="container my-5">
+  <div class="row g-4 justify-content-center">
+    @for (film of filmsDuJour; track film.id) {
+      <div class="col-12 col-md-4">
+        <a [routerLink]="['/affiche', film.id]" class="text-decoration-none text-dark">
+          <div class="card affiche-card h-100">
+            @if (film.imageUrl) {
+              <img [src]="film.imageUrl" class="card-img-top" [alt]="'Affiche du film ' + film.title" />
+            } @else {
+              <div class="affiche-vide bg-degrade" aria-hidden="true"></div>
+            }
+            <div class="card-body text-center">
+              <h2 class="h5 card-title mb-0">{{ film.title }}</h2>
+            </div>
+          </div>
+        </a>
+      </div>
+    } @empty {
+      <p class="text-center text-muted">{{ dateChoisie ? 'Aucun film ce jour-là.' : 'Sélectionnez une date.' }}</p>
+    }
+  </div>
+</section>
+
+<!-- Horaires -->
+<section class="container my-5">
+  @if (filmsDuJour.length) {
+    <h2 class="h4 mb-3">Horaires</h2>
+    <ul class="list-group shadow-sm">
+      @for (film of filmsDuJour; track film.id) {
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>{{ film.title }}</span>
+          <span class="badge bg-dark fs-6">{{ film.horaire }}</span>
+        </li>
+      }
+    </ul>
+  }
+</section>

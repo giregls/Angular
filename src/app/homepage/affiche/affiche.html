@@ -1,0 +1,29 @@
+<section class="container my-5">
+  @if (film) {
+    <div class="mx-auto text-center" style="max-width: 800px;">
+      <h1 class="mb-4">{{ film.title }}</h1>
+      @if (film.imageUrl) {
+        <img [src]="film.imageUrl" [alt]="'Affiche du film ' + film.title" class="img-fluid rounded shadow mb-4 d-block mx-auto" style="max-height: 500px;" />
+      }
+      <div class="p-4 mb-4 rounded bg-light">
+        <p class="mb-0">{{ film.description }}</p>
+        @if (film.date) {
+          <p class="mt-3 mb-0 fw-semibold">{{ film.date }} · {{ film.horaire }}</p>
+        }
+      </div>
+      @if (reserve) {
+        <div class="alert alert-success" role="status">Votre réservation est enregistrée.</div>
+      } @else {
+        <button type="button" class="btn btn-degrade btn-lg px-5" (click)="reserver()">Réserver</button>
+        @if (!user) {
+          <p class="mt-2 text-muted">Connexion requise pour réserver.</p>
+        }
+      }
+      @if (errorMessage) {
+        <p class="text-danger mt-3" role="alert">{{ errorMessage }}</p>
+      }
+    </div>
+  } @else {
+    <p class="text-center">Chargement...</p>
+  }
+</section>

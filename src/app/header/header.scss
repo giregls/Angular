@@ -1,0 +1,16 @@
+.nav_background {
+    background: linear-gradient(45deg,rgba(250, 5, 197, 1) 0%, rgba(31, 239, 198, 1) 100%);
+}
+
+.nav-link.nav-link-white, .navbar-brand.nav-link-white, .navbar-text.nav-link-white {
+    color:#FFFFFF
+}
+
+.nav-link.active {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.navbar-toggler {
+    background-color: #fff;
+}

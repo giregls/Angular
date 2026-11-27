@@ -1,0 +1,30 @@
+<section class="container my-5" aria-labelledby="titre-affiche">
+  <h1 id="titre-affiche" class="h2 mb-4">À l'affiche</h1>
+  <div class="d-flex align-items-center justify-content-between">
+    <button type="button" class="btn btn-degrade rounded-circle" (click)="precedent()" [disabled]="start === 0" aria-label="Films précédents">&lt;</button>
+
+    <div class="row flex-grow-1 mx-2 mx-md-3 g-4">
+      @for (film of visibles; track film.id) {
+        <div class="col-12 col-md-4">
+          <a [routerLink]="['/affiche', film.id]" class="text-decoration-none text-dark">
+            <div class="card affiche-card h-100">
+              @if (film.imageUrl) {
+                <img [src]="film.imageUrl" class="card-img-top" [alt]="'Affiche du film ' + film.title" />
+              } @else {
+                <div class="affiche-vide bg-degrade" aria-hidden="true"></div>
+              }
+              <div class="card-body text-center">
+                <h2 class="h5 card-title mb-1">{{ film.title }}</h2>
+                <small class="text-muted">{{ film.date }} · {{ film.horaire }}</small>
+              </div>
+            </div>
+          </a>
+        </div>
+      } @empty {
+        <p class="text-center">Aucun film pour le moment.</p>
+      }
+    </div>
+
+    <button type="button" class="btn btn-degrade rounded-circle" (click)="suivant()" [disabled]="start + perPage >= films.length" aria-label="Films suivants">&gt;</button>
+  </div>
+</section>

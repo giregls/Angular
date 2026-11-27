@@ -1,0 +1,26 @@
+<section class="login-container my-5">
+  <h1 class="h2">Connexion</h1>
+  @if (user) {
+    <p>Bienvenue {{ user.email }} !</p>
+    @if (successMessage) {
+      <p class="text-success" role="status">{{ successMessage }}</p>
+    }
+    <button type="button" class="btn btn-danger mt-3 w-100" (click)="logout()">Déconnexion</button>
+  } @else {
+    <form (ngSubmit)="login()">
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" name="email" class="form-control" [(ngModel)]="email" autocomplete="email" required />
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Mot de passe</label>
+        <input type="password" id="password" name="password" class="form-control" [(ngModel)]="password" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn btn-degrade w-100">Connexion</button>
+    </form>
+    @if (errorMessage) {
+      <p class="text-danger mt-3" role="alert">{{ errorMessage }}</p>
+    }
+    <p class="text-center mt-3 mb-0">Pas de compte ? <a routerLink="/register">Créer un compte</a></p>
+  }
+</section>

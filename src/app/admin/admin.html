@@ -1,0 +1,86 @@
+<section id="films" class="container my-4">
+  <h1>Administration des films</h1>
+
+  <div class="d-flex flex-wrap gap-2 my-3">
+    @if (!isFormVisible) {
+      <button type="button" (click)="toggleForm()" class="btn btn-degrade">Ajouter un film</button>
+    } @else {
+      <button type="button" (click)="toggleForm(); resetForm()" class="btn btn-degrade">Cacher le formulaire</button>
+    }
+    @if (!isLoading && films.length === 0) {
+      <button type="button" (click)="addDemoFilms()" class="btn btn-degrade">Ajouter les films de démo</button>
+    }
+  </div>
+
+  @if (errorMessage) {
+    <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+  }
+
+  @if (isLoading) {
+    <p>Chargement des films...</p>
+  }
+
+  <!-- Formulaire de création ou modification -->
+  @if (isFormVisible) {
+    <form (ngSubmit)="onSubmit()" #filmForm="ngForm" id="form" class="mb-4">
+      <h2 class="h4">{{ isEditing ? 'Modifier un film' : 'Ajouter un nouveau film' }}</h2>
+      <div class="mb-2">
+        <label for="title" class="form-label">Nom du film</label>
+        <input id="title" type="text" class="form-control" [(ngModel)]="film.title" name="title" required />
+      </div>
+      <div class="mb-2">
+        <label for="description" class="form-label">Description</label>
+        <textarea id="description" rows="3" class="form-control" [(ngModel)]="film.description" name="description"></textarea>
+      </div>
+      <div class="mb-2">
+        <label for="imageUrl" class="form-label">URL de l'image</label>
+        <input id="imageUrl" type="url" class="form-control" [(ngModel)]="film.imageUrl" name="imageUrl" />
+      </div>
+      <div class="row mb-3">
+        <div class="col-12 col-md-6 mb-2 mb-md-0">
+          <label for="date" class="form-label">Date</label>
+          <input id="date" type="date" class="form-control" [(ngModel)]="film.date" name="date" />
+        </div>
+        <div class="col-12 col-md-6">
+          <label for="horaire" class="form-label">Horaire</label>
+          <input id="horaire" type="time" class="form-control" [(ngModel)]="film.horaire" name="horaire" />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-degrade me-2" [disabled]="!film.title">
+        {{ isEditing ? 'Modifier' : 'Ajouter' }}
+      </button>
+      @if (isEditing) {
+        <button type="button" class="btn btn-degrade" (click)="resetForm()">Annuler</button>
+      }
+    </form>
+  }
+
+  <!-- Liste des films -->
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <caption class="visually-hidden">Liste des films</caption>
+      <thead>
+        <tr>
+          <th scope="col">Titre</th>
+          <th scope="col">Date</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (film of films; track film.id) {
+          <tr>
+            <td>{{ film.title }}</td>
+            <td>{{ film.date }} {{ film.horaire }}</td>
+            <td>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-degrade btn-sm" (click)="onEdit(film)">Modifier</button>
+                <button type="button" class="btn btn-outline-danger btn-sm bg-white" (click)="onDelete(film)">Supprimer</button>
+                <a [routerLink]="['/affiche', film.id]" class="btn btn-outline-dark btn-sm">Voir</a>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

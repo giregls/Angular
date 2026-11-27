@@ -1,1 +1,51 @@
-/* You can add global styles to this file, and also import other style files */
+/* Styles globaux (Bootstrap est chargé via angular.json) */
+:root {
+  --couleur1: #FA05C5;
+  --couleur2: #1FEFC6;
+  --degrade: linear-gradient(45deg, #FA05C5 0%, #1FEFC6 100%);
+  --degrade-inverse: linear-gradient(45deg, #1FEFC6 0%, #FA05C5 100%);
+}
+
+body { background-color: #fff; }
+
+.bg-degrade { background: var(--degrade); }
+.bg-degrade-inverse { background: var(--degrade-inverse); }
+.text-couleur1 { color: var(--couleur1); }
+
+.btn-degrade {
+  background: #fff;
+  border: 1px solid #ced4da;
+  color: #212529;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  &:hover, &:focus-visible { background: #f1f1f1; color: #000; }
+  &:disabled { background: #fff; color: #212529; }
+}
+
+// Cartes d'affiches (accueil + prog)
+.affiche-card {
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  img { aspect-ratio: 3 / 4; object-fit: cover; }
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(31, 239, 198, 0.45);
+  }
+}
+
+// Accessibilité : focus bien visible
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+
+// Affiche manquante : fond en dégradé
+.affiche-vide {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+}

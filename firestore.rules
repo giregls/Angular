@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Concerts : lecture pour tout le monde, écriture pour les utilisateurs connectés (admin)
+    match /concerts/{concertId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Réservations : un utilisateur connecté crée et lit uniquement les siennes
+    match /reservations/{reservationId} {
+      allow create: if request.auth != null
+                    && request.resource.data.userId == request.auth.uid;
+      allow read: if request.auth != null
+                  && resource.data.userId == request.auth.uid;
+    }
+  }
+}
